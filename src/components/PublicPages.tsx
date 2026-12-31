@@ -279,14 +279,19 @@ export function LoginPage({
         },
         body: JSON.stringify({}),
       });
-      const data = (await response.json()) as {
+      let data: {
         user?: PublicUser;
         token?: string;
         needsFaceRegistration?: boolean;
         error?: string;
-      };
+      } = {};
+      try {
+        data = (await response.json()) as typeof data;
+      } catch {
+        // Non-JSON error body (e.g., proxy/serverless error page)
+      }
       if (!response.ok || !data.user) {
-        throw new Error(data.error || 'Google sign-in failed.');
+        throw new Error(data.error || `Google sign-in failed (${response.status}).`);
       }
       onLoggedIn(data.user, Boolean(data.needsFaceRegistration), data.token ?? null);
     } catch (err) {
