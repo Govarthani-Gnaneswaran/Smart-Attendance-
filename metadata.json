@@ -1,0 +1,6 @@
+{
+  "name": "SmartAttend — Smart Attendance System",
+  "description": "University multi-factor attendance platform combining dynamic 30-second QR codes, encrypted face verification, email OTP fallback, and classroom GPS geofencing.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
